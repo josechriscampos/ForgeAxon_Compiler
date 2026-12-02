@@ -1,0 +1,9 @@
+play "Despertar";
+say "Ahora voy a demostrar mi rutina de ejercicios.";
+play "Estirar";
+say "Primero me estiro.";
+play "Ejercicio";
+say "Ahora hago abdominales.";
+play "Bailar";
+say "Y para cerrar, un poco de baile.";
+play "Idle";

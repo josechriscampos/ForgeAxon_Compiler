@@ -1,0 +1,8 @@
+build/
+__pycache__/
+*.o
+*.gcda
+vm_normal
+vm_pgo
+vm_instr
+vm_sz

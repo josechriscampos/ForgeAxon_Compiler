@@ -1,0 +1,5 @@
+play "Despertar";
+say "Sistema iniciado. Buenas tardes.";
+play "Saludar";
+say "Soy el robot controlado por ForgeAxon.";
+play "Idle";

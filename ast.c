@@ -62,6 +62,26 @@ ASTNode *create_array_node(ASTNode *elements) {
   return node;
 }
 
+/* NUEVO (say statement): nodo que guarda la frase a emitir.
+   Copia el texto con strdup, igual que create_str_node. */
+ASTNode *create_say_node(const char *text) {
+  ASTNode *node = allocate_new_node();
+  node->type = SAY_STMT;
+  node->sayStatement.text = strdup(text);
+  node->next = NULL;
+  return node;
+}
+
+/* NUEVO (play statement): nodo que guarda el clip a reproducir.
+   Mismo patron que create_say_node. */
+ASTNode *create_play_node(const char *clip) {
+  ASTNode *node = allocate_new_node();
+  node->type = PLAY_STMT;
+  node->playStatement.clip = strdup(clip);
+  node->next = NULL;
+  return node;
+}
+
 ASTNode *create_var_decl(char *dtype, const char *name, ASTNode *init) {
   ASTNode *node = allocate_new_node();
   node->type = VAR_DECL;
@@ -242,6 +262,12 @@ static void print_ast_node(ASTNode *node, int depth) {
     case IDENTIFIER_REF:
       printf("IdentifierRef(%s)\n", node->identifierRef.name);
       break;
+    case SAY_STMT:                              /* NUEVO: say statement */
+      printf("Say(\"%s\")\n", node->sayStatement.text);
+      break;
+    case PLAY_STMT:                             /* NUEVO: play statement */
+      printf("Play(\"%s\")\n", node->playStatement.clip);
+      break;
     default:
       break;
   }
@@ -308,6 +334,14 @@ void free_ast(ASTNode *node) {
 
     case ARRAY_LITERAL:                       /* NUEVO: arrays */
       free_ast(node->arrayLit.elements);
+      break;
+
+    case SAY_STMT:                            /* NUEVO: say statement */
+      if (node->sayStatement.text) free(node->sayStatement.text);
+      break;
+
+    case PLAY_STMT:                           /* NUEVO: play statement */
+      if (node->playStatement.clip) free(node->playStatement.clip);
       break;
 
     case INT_LITERAL:

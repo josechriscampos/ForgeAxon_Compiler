@@ -38,6 +38,8 @@ static char *make_pack_type(const char *element) {
 %token TOKEN_OTHERWISE
 %token TOKEN_PACK
 %token TOKEN_OF
+%token TOKEN_SAY        /* NUEVO: say statement */
+%token TOKEN_PLAY       /* NUEVO: play statement */
 %token <str_val> TOKEN_TYPE
 %token <str_val> TOKEN_IDENTIFIER
 %token <str_val> TOKEN_STRING_LITERAL
@@ -51,6 +53,8 @@ static char *make_pack_type(const char *element) {
 %type <node> argument_list optional_arguments
 %type <node> if_statement
 %type <node> array_literal
+%type <node> say_statement        /* NUEVO: say statement */
+%type <node> play_statement       /* NUEVO: play statement */
 %type <parameter> parameter parameter_list optional_parameters
 %type <str_val> return_type
 
@@ -82,6 +86,8 @@ statement:
     | function_declaration { $$ = $1; }
     | function_call_statement { $$ = $1; }
     | if_statement { $$ = $1; }
+    | say_statement { $$ = $1; }   /* NUEVO: say statement (contexto global) */
+    | play_statement { $$ = $1; }  /* NUEVO: play statement (contexto global) */
     ;
 
 var_declaration:
@@ -179,6 +185,8 @@ function_statement:
     | give_statement { $$ = $1; }
     | if_statement { $$ = $1; }
     | function_call_statement { $$ = $1; }
+    | say_statement { $$ = $1; }   /* NUEVO: say statement (behavior y when/otherwise) */
+    | play_statement { $$ = $1; }  /* NUEVO: play statement (behavior y when/otherwise) */
     ;
 
 give_statement:
@@ -225,6 +233,24 @@ argument_list:
 array_literal:
     '[' optional_arguments ']' {
         $$ = create_array_node($2);
+    }
+    ;
+
+/* NUEVO: say statement. Acepta UN unico string literal entre comillas.
+   No admite variables, expresiones ni concatenacion: solo el literal. */
+say_statement:
+    TOKEN_SAY TOKEN_STRING_LITERAL ';' {
+        $$ = create_say_node($2);
+        free($2);
+    }
+    ;
+
+/* NUEVO: play statement. Mismo patron que say: un unico string literal
+   entre comillas. No admite variables ni expresiones. */
+play_statement:
+    TOKEN_PLAY TOKEN_STRING_LITERAL ';' {
+        $$ = create_play_node($2);
+        free($2);
     }
     ;
 

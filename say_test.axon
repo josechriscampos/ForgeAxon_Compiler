@@ -1,0 +1,15 @@
+say "hola desde el nivel global";
+
+behavior saludar(): void {
+    say "hola desde adentro de un behavior";
+    give;
+}
+
+behavior revisar(estado: Boolean): void {
+    when estado {
+        say "hola desde un when";
+    } otherwise {
+        say "hola desde un otherwise";
+    }
+    give;
+}

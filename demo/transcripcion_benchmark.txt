@@ -1,0 +1,19 @@
+=== Generando interprete: 800 opcodes (6 calientes) ===
+Generado con 800 opcodes, 6 calientes.
+
+Salida normal: iteraciones=25000 checksum=4660
+Salida PGO   : iteraciones=25000 checksum=4660
+OK: PGO NO cambio el resultado, solo la velocidad.
+
+================ RESULTADOS (segundos, menor es mejor) ================
+Programa       | Normal -O2   | Con PGO      | Mejora    
+---------------+--------------+--------------+-----------
+mini-VM        | 1.036        | 0.999        | 3.6      %
+
+================ EVIDENCIA DE QUE PGO ACTUO ================
+1) Perfil generado en la fase 2 (datos reales de uso):
+-rw-r--r-- 1 root root 42680 Nov 12 12:09 vm_pgo.gcda
+2) El binario cambio (PGO reorganizo el codigo segun el perfil):
+   text	   data	    bss	    dec	    hex	filename
+ 115335	    616	  47392	 163343	  27e0f	vm_normal
+ 123253	    616	  47392	 171261	  29cfd	vm_pgo

@@ -1,8 +1,10 @@
 #include "ast.h"
 #include "symbol_table.h"
 #include "semantic.h"
+#include "generator.h"   /* NUEVO: generator */
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 extern FILE *yyin;
 extern int yyparse(void);
@@ -21,6 +23,29 @@ static int read_input(int argc, char **argv) {
     printf("Reading from standard input (Ctrl+D to end)...\n");
   }
   return 0;
+}
+
+/* NUEVO: generator. Construye el path de salida reemplazando la extension
+   del archivo de entrada por ".json" (bienvenida.axon -> bienvenida.json).
+   Si no tiene extension, se la agrega. Devuelve un string nuevo a liberar. */
+static char *make_output_path(const char *input_path) {
+  const char *base = input_path;
+  for (const char *p = input_path; *p != '\0'; p++) {
+    if (*p == '/') base = p + 1;
+  }
+  const char *dot = strrchr(base, '.');
+  size_t stem_len = (dot != NULL)
+                        ? (size_t)(dot - input_path)
+                        : strlen(input_path);
+  size_t out_len = stem_len + 5; /* ".json" + '\0' */
+  char *out_path = (char *)malloc(out_len + 1);
+  if (out_path == NULL) {
+    fprintf(stderr, "Out of memory\n");
+    exit(EXIT_FAILURE);
+  }
+  memcpy(out_path, input_path, stem_len);
+  strcpy(out_path + stem_len, ".json");
+  return out_path;
 }
 
 static void cleanup_lexer_input(void) {
@@ -53,6 +78,15 @@ int main(int argc, char **argv) {
       printf("No semantic errors found.\n");
     } else {
       printf("%d semantic error(s) found.\n", sem_errors);
+    }
+
+    /* NUEVO: generator. Si no hubo errores y hay un archivo de entrada,
+       genera la receta JSON al lado del .axon. */
+    if (sem_errors == 0 && argc > 1) {
+      char *output_path = make_output_path(argv[1]);
+      generate_json(ast_root, output_path);
+      printf("Generated: %s\n", output_path);
+      free(output_path);
     }
 
     free_ast(ast_root);

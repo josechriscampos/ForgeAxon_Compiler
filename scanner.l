@@ -20,6 +20,8 @@
 "otherwise"            { return TOKEN_OTHERWISE; }
 "pack"                 { return TOKEN_PACK; }   /* NUEVO: arrays */
 "of"                   { return TOKEN_OF; }     /* NUEVO: arrays */
+"say"                  { return TOKEN_SAY; }    /* NUEVO: say statement */
+"play"                 { return TOKEN_PLAY; }   /* NUEVO: play statement */
 
 "true"                 { yylval.int_val = 1; return TOKEN_BOOL_LITERAL; }
 "false"                { yylval.int_val = 0; return TOKEN_BOOL_LITERAL; }

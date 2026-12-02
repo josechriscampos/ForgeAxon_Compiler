@@ -14,6 +14,8 @@ typedef enum {
   IF_STMT,
   IDENTIFIER_REF,
   ARRAY_LITERAL,   /* NUEVO: arrays */
+  SAY_STMT,        /* NUEVO: say statement */
+  PLAY_STMT,       /* NUEVO: play statement */
 } NodeType;
 
 typedef struct VarDeclaration {
@@ -72,6 +74,12 @@ typedef struct ASTNode {
     struct {                      /* NUEVO: arrays */
       struct ASTNode *elements;
     } arrayLit;
+    struct {                      /* NUEVO: say statement */
+      char *text;
+    } sayStatement;
+    struct {                      /* NUEVO: play statement */
+      char *clip;
+    } playStatement;
   };
 
   struct ASTNode *next;
@@ -87,6 +95,8 @@ ASTNode* create_identifier_ref(const char *name);
 ASTNode* create_var_decl(char *dtype, const char *name, ASTNode *init);
 ASTNode* create_const_decl(char *dtype, const char *name, ASTNode *init);
 ASTNode* create_array_node(ASTNode *elements);   /* NUEVO: arrays */
+ASTNode* create_say_node(const char *text);      /* NUEVO: say statement */
+ASTNode* create_play_node(const char *clip);     /* NUEVO: play statement */
 FunctionParameter* create_function_parameter(const char *dtype, const char *name);
 ASTNode* create_function_decl(const char *returnType, const char *name,
                               FunctionParameter *parameters, ASTNode *body);

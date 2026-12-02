@@ -1,0 +1,19 @@
+play "Despertar";
+say "Sistema iniciado";
+
+behavior saludar(): void {
+    play "Saludar";
+    say "Hola profesor";
+    give;
+}
+
+behavior revisar(estado: Boolean): void {
+    when estado {
+        play "ClipOk";
+        say "todo en orden";
+    } otherwise {
+        play "ClipError";
+        say "algo fallo";
+    }
+    give;
+}

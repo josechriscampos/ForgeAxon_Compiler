@@ -7,7 +7,7 @@ CFLAGS    := -Wall -Wextra -std=gnu11 -O2 -I. -I$(BUILD_DIR)
 LDFLAGS   :=
 
 TARGET    := compiler
-HEADERS   := ast.h symbol_table.h semantic.h
+HEADERS   := ast.h symbol_table.h semantic.h generator.h
 LEX_SRC   := scanner.l
 YACC_SRC  := parser.y
 
@@ -19,6 +19,7 @@ OBJS      := $(BUILD_DIR)/main.o \
              $(BUILD_DIR)/ast.o \
              $(BUILD_DIR)/symbol_table.o \
              $(BUILD_DIR)/semantic.o \
+             $(BUILD_DIR)/generator.o \
              $(BUILD_DIR)/parser.tab.o \
              $(BUILD_DIR)/lex.yy.o
 
@@ -40,6 +41,9 @@ $(BUILD_DIR)/symbol_table.o: symbol_table.c symbol_table.h | $(BUILD_DIR)
 
 $(BUILD_DIR)/semantic.o: semantic.c semantic.h symbol_table.h ast.h | $(BUILD_DIR)
 	$(CC) $(CFLAGS) -c semantic.c -o $@
+
+$(BUILD_DIR)/generator.o: generator.c generator.h ast.h symbol_table.h | $(BUILD_DIR)   # NUEVO: generator
+	$(CC) $(CFLAGS) -c generator.c -o $@
 
 $(BISON_C) $(BISON_H): $(YACC_SRC) | $(BUILD_DIR)
 	$(BISON) -d -o $(BISON_C) $(YACC_SRC)

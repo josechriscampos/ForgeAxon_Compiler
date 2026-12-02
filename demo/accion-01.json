@@ -1,0 +1,14 @@
+{
+  "nombre": "accion-01",
+  "pasos": [
+    { "accion": "animar", "clip": "Despertar", "duracion": 2500 },
+    { "accion": "hablar", "texto": "Ahora voy a demostrar mi rutina de ejercicios." },
+    { "accion": "animar", "clip": "Estirar", "duracion": 2500 },
+    { "accion": "hablar", "texto": "Primero me estiro." },
+    { "accion": "animar", "clip": "Ejercicio", "duracion": 2500 },
+    { "accion": "hablar", "texto": "Ahora hago abdominales." },
+    { "accion": "animar", "clip": "Bailar", "duracion": 2500 },
+    { "accion": "hablar", "texto": "Y para cerrar, un poco de baile." },
+    { "accion": "animar", "clip": "Idle", "duracion": 2500 }
+  ]
+}

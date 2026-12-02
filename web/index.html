@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>ForgeAxon — Demo</title>
+<style>
+  body { margin: 0; background: #1a1a1a; overflow: hidden; font-family: monospace; color: #eee; }
+  #estado { position: absolute; top: 10px; left: 10px; z-index: 10; background: rgba(0,0,0,0.6); padding: 8px 12px; border-radius: 4px; }
+  #panel { position: absolute; top: 10px; right: 10px; z-index: 10; background: rgba(0,0,0,0.7); padding: 12px; border-radius: 6px; max-width: 240px; max-height: 95vh; overflow-y: auto; }
+  #panel h3 { margin: 0 0 8px 0; font-size: 13px; color: #8af; }
+  #panel button { display: block; width: 100%; margin: 3px 0; padding: 6px; background: #2a2a3e; color: #eee; border: 1px solid #444; border-radius: 3px; cursor: pointer; font-family: monospace; font-size: 11px; text-align: left; }
+  #panel button:hover { background: #3a3a5e; }
+  #panel button.destacado { background: #3b5bdb; border-color: #5c7cfa; }
+  #panel button.destacado:hover { background: #4c6ce8; }
+  #subtitulo { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); z-index: 10; background: rgba(0,0,0,0.8); padding: 14px 24px; border-radius: 8px; font-size: 18px; max-width: 70%; text-align: center; opacity: 0; transition: opacity 0.3s; }
+  #subtitulo.visible { opacity: 1; }
+  canvas { display: block; }
+  hr { border: none; border-top: 1px solid #444; margin: 10px 0; }
+</style>
+</head>
+<body>
+<div id="estado">Cargando robot...</div>
+<div id="panel">
+  <h3>Recetas</h3>
+  <button class="destacado" id="btn-saludo">▶ Ejecutar: bienvenida</button>
+  <hr>
+  <h3>Animaciones sueltas</h3>
+</div>
+<div id="subtitulo"></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+
+const estado = document.getElementById('estado');
+const panel = document.getElementById('panel');
+const subtitulo = document.getElementById('subtitulo');
+
+const ANIMACIONES = {
+  'Idle':        'estar_parado.fbx',
+  'Despertar':   'Zombie_Stand_Up.fbx',
+  'Saludar':     'saludando.fbx',
+  'Caminar':     'Start_Walking.fbx',
+  'Correr':      'Run_Forward.fbx',
+  'Buscar':      'Buscando_algo.fbx',
+  'Bailar':      'HipHop_Dancing.fbx',
+  'Aplaudir':    'Clapping.fbx',
+  'Estirar':     'Arm_Stretching.fbx',
+  'Ejercicio':   'hacer_abdominales.fbx',
+  'Desaprobar':  'Sitting_Disapproval.fbx',
+  'Ver hora':    'ver_relog.fbx',
+  'Lamentar':    'Disappointed.fbx',
+};
+
+// ⬇️ Animaciones que NO deben loopear (se quedan en el último frame)
+const UNA_SOLA_VEZ = new Set(['Despertar', 'Saludar', 'Ver hora', 'Lamentar', 'Desaprobar', 'Buscar']);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1a1a2e);
+
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth/window.innerHeight, 0.1, 2000);
+camera.position.set(0, 150, 300);
+camera.lookAt(0, 90, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+const dirLight = new THREE.DirectionalLight(0xffffff, 1);
+dirLight.position.set(100, 300, 200);
+scene.add(dirLight);
+
+const piso = new THREE.Mesh(
+  new THREE.PlaneGeometry(1000, 1000),
+  new THREE.MeshStandardMaterial({ color: 0x2a2a3e })
+);
+piso.rotation.x = -Math.PI / 2;
+scene.add(piso);
+scene.add(new THREE.GridHelper(1000, 50, 0x444466, 0x333344));
+
+const loader = new FBXLoader();
+let modelo, mixer, accionActual;
+const clipsCache = {};
+
+function cargarClip(nombre) {
+  return new Promise((resolve) => {
+    if (clipsCache[nombre]) return resolve(clipsCache[nombre]);
+    loader.load('animaciones/' + ANIMACIONES[nombre], (fbx) => {
+      clipsCache[nombre] = fbx.animations[0];
+      resolve(fbx.animations[0]);
+    });
+  });
+}
+
+async function reproducirAnimacion(nombre) {
+  const clip = await cargarClip(nombre);
+  if (accionActual) accionActual.fadeOut(0.3);
+  accionActual = mixer.clipAction(clip);
+
+  // ⬇️ Configurar loop según el tipo
+  if (UNA_SOLA_VEZ.has(nombre)) {
+    accionActual.setLoop(THREE.LoopOnce);
+    accionActual.clampWhenFinished = true;
+  } else {
+    accionActual.setLoop(THREE.LoopRepeat);
+    accionActual.clampWhenFinished = false;
+  }
+
+  accionActual.reset().fadeIn(0.3).play();
+  estado.textContent = 'Animación: ' + nombre;
+}
+
+function mostrarSubtitulo(texto) { subtitulo.textContent = texto; subtitulo.classList.add('visible'); }
+function ocultarSubtitulo() { subtitulo.classList.remove('visible'); }
+
+function hablar(texto) {
+  return new Promise((resolve) => {
+    const utter = new SpeechSynthesisUtterance(texto);
+    utter.lang = 'es-ES';
+    utter.rate = 1;
+    utter.pitch = 0.9;
+    utter.onend = () => resolve();
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utter);
+  });
+}
+
+function esperar(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+async function ejecutarReceta(receta) {
+  estado.textContent = 'Ejecutando: ' + receta.nombre;
+  for (const paso of receta.pasos) {
+    if (paso.accion === 'animar') {
+      await reproducirAnimacion(paso.clip);
+      await esperar(paso.duracion || 2000);
+    } else if (paso.accion === 'hablar') {
+      mostrarSubtitulo(paso.texto);
+      await hablar(paso.texto);
+      ocultarSubtitulo();
+    } else if (paso.accion === 'esperar') {
+      await esperar(paso.ms || 500);
+    }
+  }
+  estado.textContent = 'Receta completada ✓';
+}
+
+estado.textContent = 'Cargando modelo...';
+loader.load('animaciones/HipHop_Dancing.fbx', async (fbx) => {
+  modelo = fbx;
+  modelo.scale.set(0.9, 0.9, 0.9);  // ⬅️ Más grande (era 0.7)
+  scene.add(modelo);
+  mixer = new THREE.AnimationMixer(modelo);
+
+  // ⬇️ Al arrancar: cargar Despertar y congelarlo en el PRIMER frame (acostado)
+  const clipDespertar = await cargarClip('Despertar');
+  const accionInicial = mixer.clipAction(clipDespertar);
+  accionInicial.setLoop(THREE.LoopOnce);
+  accionInicial.clampWhenFinished = true;
+  accionInicial.play();
+  accionInicial.time = 0;
+  accionInicial.paused = true;
+  mixer.update(0);
+  accionActual = accionInicial;
+  estado.textContent = 'Robot listo (acostado, esperando despertar)';
+
+  // Botones de animaciones sueltas
+  Object.keys(ANIMACIONES).forEach(nombre => {
+    const btn = document.createElement('button');
+    btn.textContent = '▶ ' + nombre;
+    btn.onclick = () => reproducirAnimacion(nombre);
+    panel.appendChild(btn);
+  });
+
+  // Botón de receta
+  document.getElementById('btn-saludo').onclick = async () => {
+    const resp = await fetch('recetas/saludo.json');
+    const receta = await resp.json();
+    ejecutarReceta(receta);
+  };
+});
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  if (mixer) mixer.update(clock.getDelta());
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>
