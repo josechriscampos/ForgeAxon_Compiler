@@ -1,0 +1,15 @@
+stay velocidadMaxima: Number = 100;
+stay anguloMaximo: Angle = 90;
+stay constanteBloqueada: Boolean = true;
+
+move nuevoValor: Number = 150;
+
+say "Estoy probando mis constantes y variables de configuracion";
+play "Buscar";
+
+when constanteBloqueada {
+    say "Veo que intentaste cambiar una constante con una variable, eso no lo puedes hacer";
+    play "Desaprobar";
+}
+
+play "Idle";

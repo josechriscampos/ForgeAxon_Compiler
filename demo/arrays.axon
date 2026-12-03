@@ -1,0 +1,18 @@
+move angulos: pack of Angle = [45, 90, 135, 180];
+stay rutaCargada: Boolean = true;
+
+say "Tengo cargado mi array con cuatro angulos para mi rutina de patrulla";
+play "Buscar";
+
+when rutaCargada {
+    say "Visitando la posicion de 45 grados";
+    play "Caminar";
+    say "Visitando la posicion de 90 grados";
+    play "Caminar";
+    say "Visitando la posicion de 135 grados";
+    play "Caminar";
+    say "Posicion cuatro, 180 grados, rutina completada";
+    play "Aplaudir";
+}
+
+play "Idle";

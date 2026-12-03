@@ -1,0 +1,18 @@
+{
+  "nombre": "showCompleto",
+  "pasos": [
+    { "accion": "hablar", "texto": "Bienvenidos a la demostracion completa del lenguaje ForgeAxon" },
+    { "accion": "animar", "clip": "Buscar", "duracion": 2500 },
+    { "accion": "animar", "clip": "Saludar", "duracion": 2500 },
+    { "accion": "hablar", "texto": "Soy un robot controlado por ForgeAxon, un lenguaje creado desde cero" },
+    { "accion": "hablar", "texto": "Voy a demostrar algunas de mis habilidades" },
+    { "accion": "animar", "clip": "Correr", "duracion": 2500 },
+    { "accion": "animar", "clip": "Bailar", "duracion": 2500 },
+    { "accion": "animar", "clip": "Aplaudir", "duracion": 2500 },
+    { "accion": "hablar", "texto": "Esta fue mi demostracion completa" },
+    { "accion": "hablar", "texto": "Ahora voy a demostrar que el flujo con when y otherwise funciona correctamente" },
+    { "accion": "hablar", "texto": "Como la condicion es falsa, se ejecuta la rama otherwise" },
+    { "accion": "animar", "clip": "Lamentar", "duracion": 2500 },
+    { "accion": "animar", "clip": "Idle", "duracion": 2500 }
+  ]
+}

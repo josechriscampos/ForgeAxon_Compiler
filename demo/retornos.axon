@@ -1,0 +1,29 @@
+behavior obtenerSaludoInicial(): Text {
+    play "Saludar";
+    say "Este behavior retorna un valor de tipo Text";
+    give "Hola";
+}
+
+behavior validarEstado(): Boolean {
+    play "Buscar";
+    say "Este otro retorna un valor de tipo Boolean";
+    give true;
+}
+
+behavior obtenerAngulo(): Angle {
+    play "Estirar";
+    say "Y este retorna un angulo";
+    give 90;
+}
+
+say "Voy a demostrar que mis behaviors pueden retornar valores con give";
+play "Buscar";
+
+obtenerSaludoInicial();
+validarEstado();
+obtenerAngulo();
+
+say "Los valores retornados no se capturan porque mi lenguaje aun no tiene asignacion post declaracion, esa es una feature planeada para la siguiente version";
+
+play "Aplaudir";
+play "Idle";

@@ -1,0 +1,9 @@
+{
+  "nombre": "ejercicios",
+  "pasos": [
+    { "accion": "hablar", "texto": "Voy a ejecutar mi rutina de ejercicios, primero me estiro" },
+    { "accion": "animar", "clip": "Estirar", "duracion": 2500 },
+    { "accion": "animar", "clip": "Ejercicio", "duracion": 2500 },
+    { "accion": "animar", "clip": "Idle", "duracion": 2500 }
+  ]
+}

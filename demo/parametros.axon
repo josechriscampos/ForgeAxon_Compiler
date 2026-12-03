@@ -1,0 +1,17 @@
+behavior moverBrazo(brazoArriba: Boolean): void {
+    when brazoArriba {
+        say "Voy a mover mi brazo hacia arriba, hare un estiramiento";
+        play "Estirar";
+    } otherwise {
+        say "No puedo mover el brazo hacia arriba en este momento";
+        play "Lamentar";
+    }
+    give;
+}
+
+say "Ahora voy a llamar a un behavior con un parametro Boolean";
+play "Buscar";
+
+moverBrazo(true);
+
+play "Idle";

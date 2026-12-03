@@ -1,0 +1,16 @@
+{
+  "nombre": "arrays",
+  "pasos": [
+    { "accion": "hablar", "texto": "Tengo cargado mi array con cuatro angulos para mi rutina de patrulla" },
+    { "accion": "animar", "clip": "Buscar", "duracion": 2500 },
+    { "accion": "hablar", "texto": "Visitando la posicion de 45 grados" },
+    { "accion": "animar", "clip": "Caminar", "duracion": 2500 },
+    { "accion": "hablar", "texto": "Visitando la posicion de 90 grados" },
+    { "accion": "animar", "clip": "Caminar", "duracion": 2500 },
+    { "accion": "hablar", "texto": "Visitando la posicion de 135 grados" },
+    { "accion": "animar", "clip": "Caminar", "duracion": 2500 },
+    { "accion": "hablar", "texto": "Posicion cuatro, 180 grados, rutina completada" },
+    { "accion": "animar", "clip": "Aplaudir", "duracion": 2500 },
+    { "accion": "animar", "clip": "Idle", "duracion": 2500 }
+  ]
+}

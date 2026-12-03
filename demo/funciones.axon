@@ -1,0 +1,12 @@
+behavior saludarProfesor(): void {
+    play "Saludar";
+    say "Buen dia profesor, esta frase sale desde una funcion llamada saludarProfesor";
+    play "Aplaudir";
+    give;
+}
+
+say "Voy a ejecutar una funcion propia de mi lenguaje, las llamamos behaviors";
+
+saludarProfesor();
+
+play "Idle";

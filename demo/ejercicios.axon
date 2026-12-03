@@ -1,0 +1,11 @@
+move haciendoRutina: Boolean = true;
+
+play "Idle";
+say "Voy a ejecutar mi rutina de ejercicios, primero me estiro";
+
+when haciendoRutina {
+    play "Estirar";
+    play "Ejercicio";
+}
+
+play "Idle";

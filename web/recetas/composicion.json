@@ -1,0 +1,17 @@
+{
+  "nombre": "composicion",
+  "pasos": [
+    { "accion": "hablar", "texto": "Voy a ejecutar una rutina completa compuesta por varios behaviors en cadena" },
+    { "accion": "animar", "clip": "Buscar", "duracion": 2500 },
+    { "accion": "animar", "clip": "Ver hora", "duracion": 2500 },
+    { "accion": "hablar", "texto": "Primero reviso la hora, es momento de empezar" },
+    { "accion": "animar", "clip": "Correr", "duracion": 2500 },
+    { "accion": "hablar", "texto": "Ahora corro un poco para calentar" },
+    { "accion": "animar", "clip": "Ejercicio", "duracion": 2500 },
+    { "accion": "hablar", "texto": "Luego hago mi rutina de abdominales" },
+    { "accion": "animar", "clip": "Bailar", "duracion": 2500 },
+    { "accion": "hablar", "texto": "Por ultimo celebro con un poco de baile" },
+    { "accion": "animar", "clip": "Aplaudir", "duracion": 2500 },
+    { "accion": "animar", "clip": "Idle", "duracion": 2500 }
+  ]
+}

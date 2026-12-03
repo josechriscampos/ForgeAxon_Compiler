@@ -1,0 +1,13 @@
+{
+  "nombre": "decisiones",
+  "pasos": [
+    { "accion": "hablar", "texto": "Voy a demostrar como funciona el when con la rama otherwise" },
+    { "accion": "animar", "clip": "Buscar", "duracion": 2500 },
+    { "accion": "hablar", "texto": "Como la condicion es verdadera, ejecuto esta rama y aplaudo" },
+    { "accion": "animar", "clip": "Aplaudir", "duracion": 2500 },
+    { "accion": "hablar", "texto": "Ahora voy a probar con una condicion falsa" },
+    { "accion": "hablar", "texto": "Como la condicion es falsa, ejecuto la rama otherwise, por eso desapruebo" },
+    { "accion": "animar", "clip": "Desaprobar", "duracion": 2500 },
+    { "accion": "animar", "clip": "Idle", "duracion": 2500 }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "nombre": "funciones",
+  "pasos": [
+    { "accion": "hablar", "texto": "Voy a ejecutar una funcion propia de mi lenguaje, las llamamos behaviors" },
+    { "accion": "animar", "clip": "Saludar", "duracion": 2500 },
+    { "accion": "hablar", "texto": "Buen dia profesor, esta frase sale desde una funcion llamada saludarProfesor" },
+    { "accion": "animar", "clip": "Aplaudir", "duracion": 2500 },
+    { "accion": "animar", "clip": "Idle", "duracion": 2500 }
+  ]
+}

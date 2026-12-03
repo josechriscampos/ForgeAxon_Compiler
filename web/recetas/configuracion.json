@@ -1,0 +1,10 @@
+{
+  "nombre": "configuracion",
+  "pasos": [
+    { "accion": "hablar", "texto": "Estoy probando mis constantes y variables de configuracion" },
+    { "accion": "animar", "clip": "Buscar", "duracion": 2500 },
+    { "accion": "hablar", "texto": "Veo que intentaste cambiar una constante con una variable, eso no lo puedes hacer" },
+    { "accion": "animar", "clip": "Desaprobar", "duracion": 2500 },
+    { "accion": "animar", "clip": "Idle", "duracion": 2500 }
+  ]
+}

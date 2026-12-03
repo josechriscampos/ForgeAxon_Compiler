@@ -1,0 +1,22 @@
+say "Voy a demostrar como funciona el when con la rama otherwise";
+play "Buscar";
+
+when true {
+    say "Como la condicion es verdadera, ejecuto esta rama y aplaudo";
+    play "Aplaudir";
+} otherwise {
+    say "Esta rama no se ejecutara";
+    play "Lamentar";
+}
+
+say "Ahora voy a probar con una condicion falsa";
+
+when false {
+    say "Esta rama no se ejecutara";
+    play "Saludar";
+} otherwise {
+    say "Como la condicion es falsa, ejecuto la rama otherwise, por eso desapruebo";
+    play "Desaprobar";
+}
+
+play "Idle";

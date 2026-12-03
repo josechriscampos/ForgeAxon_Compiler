@@ -1,0 +1,48 @@
+stay nombreRobot: Text = "ForgeBot";
+stay versionLenguaje: Number = 1;
+stay listoParaDemo: Boolean = true;
+
+move estadoActual: Boolean = true;
+
+behavior presentarse(): void {
+    play "Saludar";
+    say "Soy un robot controlado por ForgeAxon, un lenguaje creado desde cero";
+    give;
+}
+
+behavior demostrarHabilidades(): void {
+    say "Voy a demostrar algunas de mis habilidades";
+    play "Correr";
+    play "Bailar";
+    give;
+}
+
+behavior obtenerSaludoFinal(): Text {
+    play "Aplaudir";
+    say "Esta fue mi demostracion completa";
+    give "Gracias por su atencion";
+}
+
+behavior showCompleto(): void {
+    presentarse();
+    demostrarHabilidades();
+    obtenerSaludoFinal();
+    give;
+}
+
+say "Bienvenidos a la demostracion completa del lenguaje ForgeAxon";
+play "Buscar";
+
+showCompleto();
+
+say "Ahora voy a demostrar que el flujo con when y otherwise funciona correctamente";
+
+when false {
+    say "Esta rama nunca se ejecutara";
+    play "Correr";
+} otherwise {
+    say "Como la condicion es falsa, se ejecuta la rama otherwise";
+    play "Lamentar";
+}
+
+play "Idle";

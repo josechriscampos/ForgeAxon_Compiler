@@ -1,0 +1,10 @@
+{
+  "nombre": "parametros",
+  "pasos": [
+    { "accion": "hablar", "texto": "Ahora voy a llamar a un behavior con un parametro Boolean" },
+    { "accion": "animar", "clip": "Buscar", "duracion": 2500 },
+    { "accion": "hablar", "texto": "Voy a mover mi brazo hacia arriba, hare un estiramiento" },
+    { "accion": "animar", "clip": "Estirar", "duracion": 2500 },
+    { "accion": "animar", "clip": "Idle", "duracion": 2500 }
+  ]
+}

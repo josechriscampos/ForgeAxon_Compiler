@@ -1,0 +1,34 @@
+behavior revisarHora(): void {
+    play "Ver hora";
+    say "Primero reviso la hora, es momento de empezar";
+    give;
+}
+
+behavior entrenar(): void {
+    play "Correr";
+    say "Ahora corro un poco para calentar";
+    play "Ejercicio";
+    say "Luego hago mi rutina de abdominales";
+    give;
+}
+
+behavior celebrar(): void {
+    play "Bailar";
+    say "Por ultimo celebro con un poco de baile";
+    play "Aplaudir";
+    give;
+}
+
+behavior rutinaCompleta(): void {
+    revisarHora();
+    entrenar();
+    celebrar();
+    give;
+}
+
+say "Voy a ejecutar una rutina completa compuesta por varios behaviors en cadena";
+play "Buscar";
+
+rutinaCompleta();
+
+play "Idle";

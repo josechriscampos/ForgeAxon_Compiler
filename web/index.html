@@ -6,12 +6,12 @@
 <style>
   body { margin: 0; background: #1a1a1a; overflow: hidden; font-family: monospace; color: #eee; }
   #estado { position: absolute; top: 10px; left: 10px; z-index: 10; background: rgba(0,0,0,0.6); padding: 8px 12px; border-radius: 4px; }
-  #panel { position: absolute; top: 10px; right: 10px; z-index: 10; background: rgba(0,0,0,0.7); padding: 12px; border-radius: 6px; max-width: 240px; max-height: 95vh; overflow-y: auto; }
+  #panel { position: absolute; top: 10px; right: 10px; z-index: 10; background: rgba(0,0,0,0.7); padding: 12px; border-radius: 6px; max-width: 260px; max-height: 95vh; overflow-y: auto; }
   #panel h3 { margin: 0 0 8px 0; font-size: 13px; color: #8af; }
-  #panel button { display: block; width: 100%; margin: 3px 0; padding: 6px; background: #2a2a3e; color: #eee; border: 1px solid #444; border-radius: 3px; cursor: pointer; font-family: monospace; font-size: 11px; text-align: left; }
+  #panel button { display: block; width: 100%; margin: 3px 0; padding: 8px; background: #2a2a3e; color: #eee; border: 1px solid #444; border-radius: 3px; cursor: pointer; font-family: monospace; font-size: 12px; text-align: left; }
   #panel button:hover { background: #3a3a5e; }
-  #panel button.destacado { background: #3b5bdb; border-color: #5c7cfa; }
-  #panel button.destacado:hover { background: #4c6ce8; }
+  #panel button.receta { background: #3b5bdb; border-color: #5c7cfa; font-weight: bold; }
+  #panel button.receta:hover { background: #4c6ce8; }
   #subtitulo { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); z-index: 10; background: rgba(0,0,0,0.8); padding: 14px 24px; border-radius: 8px; font-size: 18px; max-width: 70%; text-align: center; opacity: 0; transition: opacity 0.3s; }
   #subtitulo.visible { opacity: 1; }
   canvas { display: block; }
@@ -21,10 +21,11 @@
 <body>
 <div id="estado">Cargando robot...</div>
 <div id="panel">
-  <h3>Recetas</h3>
-  <button class="destacado" id="btn-saludo">▶ Ejecutar: bienvenida</button>
+  <h3>Recetas (ForgeAxon)</h3>
+  <div id="lista-recetas"></div>
   <hr>
   <h3>Animaciones sueltas</h3>
+  <div id="lista-animaciones"></div>
 </div>
 <div id="subtitulo"></div>
 
@@ -42,7 +43,8 @@ import * as THREE from 'three';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 
 const estado = document.getElementById('estado');
-const panel = document.getElementById('panel');
+const listaRecetas = document.getElementById('lista-recetas');
+const listaAnimaciones = document.getElementById('lista-animaciones');
 const subtitulo = document.getElementById('subtitulo');
 
 const ANIMACIONES = {
@@ -61,7 +63,6 @@ const ANIMACIONES = {
   'Lamentar':    'Disappointed.fbx',
 };
 
-// ⬇️ Animaciones que NO deben loopear (se quedan en el último frame)
 const UNA_SOLA_VEZ = new Set(['Despertar', 'Saludar', 'Ver hora', 'Lamentar', 'Desaprobar', 'Buscar']);
 
 const scene = new THREE.Scene();
@@ -106,8 +107,6 @@ async function reproducirAnimacion(nombre) {
   const clip = await cargarClip(nombre);
   if (accionActual) accionActual.fadeOut(0.3);
   accionActual = mixer.clipAction(clip);
-
-  // ⬇️ Configurar loop según el tipo
   if (UNA_SOLA_VEZ.has(nombre)) {
     accionActual.setLoop(THREE.LoopOnce);
     accionActual.clampWhenFinished = true;
@@ -115,7 +114,6 @@ async function reproducirAnimacion(nombre) {
     accionActual.setLoop(THREE.LoopRepeat);
     accionActual.clampWhenFinished = false;
   }
-
   accionActual.reset().fadeIn(0.3).play();
   estado.textContent = 'Animación: ' + nombre;
 }
@@ -154,14 +152,33 @@ async function ejecutarReceta(receta) {
   estado.textContent = 'Receta completada ✓';
 }
 
+async function cargarIndiceDeRecetas() {
+  try {
+    const resp = await fetch('recetas/index.json');
+    const data = await resp.json();
+    data.recetas.forEach(r => {
+      const btn = document.createElement('button');
+      btn.className = 'receta';
+      btn.textContent = '▶ ' + r.titulo;
+      btn.onclick = async () => {
+        const rResp = await fetch('recetas/' + r.id + '.json');
+        const receta = await rResp.json();
+        ejecutarReceta(receta);
+      };
+      listaRecetas.appendChild(btn);
+    });
+  } catch (e) {
+    listaRecetas.innerHTML = '<p style="color:#f66;font-size:11px">No se encontró recetas/index.json</p>';
+  }
+}
+
 estado.textContent = 'Cargando modelo...';
 loader.load('animaciones/HipHop_Dancing.fbx', async (fbx) => {
   modelo = fbx;
-  modelo.scale.set(0.9, 0.9, 0.9);  // ⬅️ Más grande (era 0.7)
+  modelo.scale.set(0.9, 0.9, 0.9);
   scene.add(modelo);
   mixer = new THREE.AnimationMixer(modelo);
 
-  // ⬇️ Al arrancar: cargar Despertar y congelarlo en el PRIMER frame (acostado)
   const clipDespertar = await cargarClip('Despertar');
   const accionInicial = mixer.clipAction(clipDespertar);
   accionInicial.setLoop(THREE.LoopOnce);
@@ -171,22 +188,16 @@ loader.load('animaciones/HipHop_Dancing.fbx', async (fbx) => {
   accionInicial.paused = true;
   mixer.update(0);
   accionActual = accionInicial;
-  estado.textContent = 'Robot listo (acostado, esperando despertar)';
+  estado.textContent = 'Robot listo (acostado, esperando)';
 
-  // Botones de animaciones sueltas
   Object.keys(ANIMACIONES).forEach(nombre => {
     const btn = document.createElement('button');
     btn.textContent = '▶ ' + nombre;
     btn.onclick = () => reproducirAnimacion(nombre);
-    panel.appendChild(btn);
+    listaAnimaciones.appendChild(btn);
   });
 
-  // Botón de receta
-  document.getElementById('btn-saludo').onclick = async () => {
-    const resp = await fetch('recetas/saludo.json');
-    const receta = await resp.json();
-    ejecutarReceta(receta);
-  };
+  cargarIndiceDeRecetas();
 });
 
 const clock = new THREE.Clock();

@@ -1,0 +1,16 @@
+{
+  "nombre": "retornos",
+  "pasos": [
+    { "accion": "hablar", "texto": "Voy a demostrar que mis behaviors pueden retornar valores con give" },
+    { "accion": "animar", "clip": "Buscar", "duracion": 2500 },
+    { "accion": "animar", "clip": "Saludar", "duracion": 2500 },
+    { "accion": "hablar", "texto": "Este behavior retorna un valor de tipo Text" },
+    { "accion": "animar", "clip": "Buscar", "duracion": 2500 },
+    { "accion": "hablar", "texto": "Este otro retorna un valor de tipo Boolean" },
+    { "accion": "animar", "clip": "Estirar", "duracion": 2500 },
+    { "accion": "hablar", "texto": "Y este retorna un angulo" },
+    { "accion": "hablar", "texto": "Los valores retornados no se capturan porque mi lenguaje aun no tiene asignacion post declaracion, esa es una feature planeada para la siguiente version" },
+    { "accion": "animar", "clip": "Aplaudir", "duracion": 2500 },
+    { "accion": "animar", "clip": "Idle", "duracion": 2500 }
+  ]
+}

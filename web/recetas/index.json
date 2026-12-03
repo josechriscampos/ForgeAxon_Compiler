@@ -1,0 +1,14 @@
+{
+  "recetas": [
+    { "id": "bienvenida", "titulo": "Bienvenida" },
+    { "id": "ejercicios", "titulo": "Ejercicios" },
+    { "id": "configuracion", "titulo": "Configuración inicial" },
+    { "id": "funciones", "titulo": "Funciones (behaviors)" },
+    { "id": "parametros", "titulo": "Behaviors con parámetros" },
+    { "id": "decisiones", "titulo": "Decisiones (when/otherwise)" },
+    { "id": "arrays", "titulo": "Arrays (pack of)" },
+    { "id": "composicion", "titulo": "Composición de behaviors" },
+    { "id": "retornos", "titulo": "Behaviors con retorno" },
+    { "id": "showCompleto", "titulo": "Show completo (TODAS las features)" }
+  ]
+}

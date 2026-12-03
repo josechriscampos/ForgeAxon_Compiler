@@ -2,7 +2,7 @@
   "nombre": "bienvenida",
   "pasos": [
     { "accion": "animar", "clip": "Despertar", "duracion": 2500 },
-    { "accion": "hablar", "texto": "Sistema iniciado. Buenas tardes." },
+    { "accion": "hablar", "texto": "Buenas Noches Profesor Willian" },
     { "accion": "animar", "clip": "Saludar", "duracion": 2500 },
     { "accion": "hablar", "texto": "Soy el robot controlado por ForgeAxon." },
     { "accion": "animar", "clip": "Idle", "duracion": 2500 }
